@@ -31,13 +31,18 @@ def public(path):
     return parts[-1] in PUBLIC_NAMES or Path(parts[-1]).suffix.lower() in PUBLIC_EXT
 
 
+def publication_files(root):
+    files = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=True).stdout
+    tracked = [f for f in files.decode().split("\0") if f]
+    keep = [f for f in tracked if public(f)]
+    return tracked, keep
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     root = Path(__file__).resolve().parents[1]
-    files = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=True).stdout
-    tracked = [f for f in files.decode().split("\0") if f]
-    keep = [f for f in tracked if public(f)]
+    tracked, keep = publication_files(root)
     if "--list" in sys.argv:
         print("\n".join(sorted(set(tracked) - set(keep))))
         return
