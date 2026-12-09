@@ -19,7 +19,7 @@
 # The company site uses the same screenshots. Run this after any big redesign
 # of a product site.
 #
-#   ./tools/shoot-sites.sh            # all four
+#   ./tools/shoot-sites.sh            # all sites
 #   ./tools/shoot-sites.sh crisp      # just one
 set -euo pipefail
 
@@ -204,5 +204,4 @@ echo
 echo "  2. Do not copy these captures to builtbykerr.com."
 echo "     Leave the two older files there. Other pages may still link to them."
 echo
-echo "  3. Run the shared screenshot gate."
-echo "     Record the new page hash in screenshot-manifest.json to clear the stale report."
+echo "  3. Open index.html locally and check each card shows the new screenshot at the right size."
