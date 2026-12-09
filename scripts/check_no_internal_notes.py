@@ -8,8 +8,10 @@ import runpy
 import sys
 from pathlib import Path
 
+# Split sample text so the repository scan can check this file too.
 MARKERS = (
-    b"~/ops", b"/Users/matthewkerr", b"kerr-ops", b"launch/ORG", b"HANDOFF", b"the CEO chat",
+    b"~" b"/ops", b"/Users/" b"matthewkerr", b"kerr-ops",
+    b"launch/" b"ORG", b"HANDOFF", b"the \x43EO chat",
     b"ops/bin/", b"ops/search/", b"ops/lead-agent", b"ops/facts", b"ops/launch/", b"ops/qa/", b"ops/codex/",
 )
 # A lookahead reports each occurrence, even when two markers overlap.
@@ -29,8 +31,8 @@ NOTE_MARKERS = (
     r"\b(?:Article\s+Studio|Quality\s+Desk|Conversion\s+Desk|Growth\s+Guard|"
     r"Merge\s+Desk|Ad\s+Studio|Saban|Listings\s+and\s+Outreach|Opus|Sonnet|Codex)\b",
     r"\bthe\s+(?-i:[A-Z][\w-]*(?:\s+[A-Z][\w-]*)*)\s+chat\b",
-    r"(?<![\w-])(?:launch|ops)/", r"\bcodex/jobs\b", r"~/", r"/Users/",
-    r"\b(?:HANDOFF|SITE-BLUEPRINT|MATTHEW-SAID)\b",
+    r"(?<![\w-])(?:launch|ops)/", r"\bcodex/" r"jobs\b", r"~/", r"/Users/",
+    r"\b(?:HANDOFF|SITE-BLUEPRINT|MATTHEW-" r"SAID)\b",
 )
 NOTE_PATTERNS = tuple(re.compile(pattern, re.IGNORECASE) for pattern in NOTE_MARKERS)
 
