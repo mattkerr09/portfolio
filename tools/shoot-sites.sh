@@ -9,20 +9,15 @@
 # subscription" and it carried two calls to action, where the live site now reads
 # "Notarized by Apple" and has one.
 #
-# Neither was caught by anything, and could not have been. site-price-gate reads
-# text and a screenshot is pixels; drift.py compares a published number against a
-# command that derives it, and no command reads a picture. Every automated check
-# here is blind to the largest, most prominent element on the page. A recruiter
-# looking at this site sees the screenshot before any sentence.
+# The site's checks read text, so they missed both stale screenshots.
 #
 # The deeper problem was not that the images were old. It was that they were
 # captured BY HAND, once, with no way to repeat it — so "regenerate them" was
 # never a command anybody could run, and the only fix available was to notice by
 # eye. That is why this is a script and not a one-off re-shoot.
 #
-# The same asset lives in kerr-and-company. Both copies are captured from the
-# same live sites, so both go stale on the same day and neither knows about the
-# other. Run this after any significant redesign of a product site.
+# The company site uses the same screenshots. Run this after any big redesign
+# of a product site.
 #
 #   ./tools/shoot-sites.sh            # all four
 #   ./tools/shoot-sites.sh crisp      # just one
@@ -206,8 +201,8 @@ echo
 echo "  1. Update width/height in index.html for anything whose size changed."
 echo "     Matching the image dimensions reserves the right space during load."
 echo
-echo "  2. Keep these captures in the portfolio assets directory."
-echo "     Existing screenshot URLs on builtbykerr.com can still have incoming links."
+echo "  2. Do not copy these captures to builtbykerr.com."
+echo "     Leave the two older files there. Other pages may still link to them."
 echo
 echo "  3. Run the shared screenshot gate."
 echo "     Record the new page hash in screenshot-manifest.json to clear the stale report."

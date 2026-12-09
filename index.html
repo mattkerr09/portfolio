@@ -707,7 +707,7 @@
       --ring-glow: rgba(111,139,255,.45);
     }
 
-    /* 1. Glow from the top. Absolute, so it scrolls away with the hero; the
+    /* Glow from the top. Absolute, so it scrolls away with the hero; the
        fixed orbs above already cover the rest of the page. z-index:-1 keeps it
        under every block, so it can never tint text that sits on a surface. */
     body::before {
@@ -718,7 +718,7 @@
         radial-gradient(35% 40% at 85% 10%, var(--top-glow-2), transparent 70%);
     }
 
-    /* 2. Dot field. Three 1px dot grids at coprime sizes so they never line
+    /* Dot field. Three 1px dot grids at coprime sizes so they never line
        up, masked to a soft oval, behind the hero copy. 100vw at most, so it
        cannot widen the page on a phone. */
     .hero::after {
@@ -740,7 +740,7 @@
     /* Matching the glow's height to its width keeps it round and avoids a hard edge on phones. */
     .hero::before { height: min(540px, 70vw); }
 
-    /* 3. Primary buttons. background-image only, so each button keeps its own
+    /* Primary buttons. background-image only, so each button keeps its own
        background-color underneath and the text contrast is unchanged. */
     .btn-dark, .nav-hire, .sticky-cta a {
       background-image: var(--btn-sheen);

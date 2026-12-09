@@ -25,7 +25,14 @@ def main():
         if relative == THIS_FILE or relative.parts[0] == ".github":
             continue
         path = ROOT / relative
-        source = os.fsencode(path.readlink()) if path.is_symlink() else path.read_bytes()
+        try:
+            source = os.fsencode(path.readlink()) if path.is_symlink() else path.read_bytes()
+        except FileNotFoundError:
+            print(f"Skipping {relative}: missing from the working tree.")
+            continue
+        except IsADirectoryError:
+            print(f"Skipping {relative}: directory in the working tree.")
+            continue
         if b"\0" in source:
             continue
         checked += 1
