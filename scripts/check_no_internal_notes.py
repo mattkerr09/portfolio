@@ -6,7 +6,10 @@ import runpy
 import sys
 from pathlib import Path
 
-MARKERS = (b"~/ops", b"/Users/matthewkerr", b"kerr-ops", b"launch/ORG", b"HANDOFF", b"the CEO chat")
+MARKERS = (
+    b"~/ops", b"/Users/matthewkerr", b"kerr-ops", b"launch/ORG", b"HANDOFF", b"the CEO chat",
+    b"ops/bin/", b"ops/search/", b"ops/lead-agent", b"ops/facts", b"ops/launch/", b"ops/qa/", b"ops/codex/",
+)
 # A lookahead reports each occurrence, even when two markers overlap.
 MARKER_PATTERN = re.compile(b"(?=(" + b"|".join(re.escape(marker) for marker in MARKERS) + b"))")
 
