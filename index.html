@@ -386,11 +386,7 @@
 
     .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.3rem; }
     .tag { font-size: 0.68rem; font-weight: 500; padding: 0.26rem 0.65rem; border-radius: 6px; background: var(--surface-2); color: var(--ink-3); border: 1px solid var(--line); }
-    /* min-height:24px on the three link groups below is WCAG 2.2 Target Size
-       (Minimum, 2.5.8), not decoration. Measured on the live page at 375px on
-       2026-08-13: the four .project-link were 22px, footer links 20.5px, and
-       "See services & pricing" 17px — all with padding:0, so the hit box was
-       exactly the text. This is the site a recruiter opens on a phone. */
+    /* A 24px minimum height gives the project, footer and services links the tap target height specified by WCAG 2.2 criterion 2.5.8. */
     .project-link { display: inline-flex; align-items: center; min-height: 24px; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; }
     .project-link:hover { gap: 0.65rem; }
 
@@ -452,9 +448,7 @@
     .dash-num { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; color: var(--ink); letter-spacing: -0.02em; line-height: 1; }
     .dash-cell small { display:block; font-size: 0.68rem; color: var(--ink-3); margin-top: 0.4rem; }
     .dash-up { font-size: 0.68rem; font-weight: 600; color: var(--green); margin-top: 0.35rem; display:inline-block; }
-    /* SEO case-study card (2026-10-09). Reuses the .dash panel. It sits inside the "Selected work"
-       intro block, not between the projects, because a sibling there would flip every later
-       .project:nth-child(even) left/right. Every figure carries its source and dates. */
+    /* The SEO case study reuses the dashboard panel inside the intro to preserve the alternating project layout and shows the source and dates for each figure. */
     .case-card { margin-top: 2rem; max-width: 820px; }
     .case-card .dash-head { gap: 0.5rem 1rem; flex-wrap: wrap; }
     .case-card .dash-grid { grid-template-columns: repeat(4, 1fr); }
@@ -630,20 +624,12 @@
     }
 
 
-    /* The terminal's own text measured 3.07 and 3.38 against a 4.5 bar — it was
-       styled as de-emphasised chrome, but it is the only place on this page that
-       shows the engineering working, so it has to be readable. */
+    /* The terminal uses lighter text to meet the 4.5:1 contrast target. */
     .term .term-bar span { color: #A9A6B8 !important; }
     .term .term-body, .term .term-body span.c { color: #9C99AD !important; }
 
 
-    /* The nav overflowed at tablet width and had been doing so on the live site
-       before any of today's changes: .nav-right ran to 840px inside a 768px
-       viewport, so the page scrolled sideways. .nav-right and .nav-links both
-       use gap:1.9rem, and the tighter 0.8rem rule only applied at a much smaller
-       breakpoint, leaving everything between uncovered.
-       Nothing is hidden — every link stays reachable, the spacing just tightens
-       until it fits. Measured at 768: 840px -> inside the viewport. */
+    /* Tighter gaps and smaller link text keep every nav link reachable at tablet widths without sideways scrolling. */
     @media (max-width: 980px) {
       .nav-right { gap: 0.85rem; }
       .nav-links { gap: 0.95rem; }
@@ -651,12 +637,7 @@
     }
 
 
-    /* 3px of residual sub-pixel overflow after the nav fix, with no element
-       measurably wider than the viewport and no scrollbar in play. Using clip
-       rather than hidden: clip does not create a scroll container, so it cannot
-       silently swallow a genuinely wide element later — that would still show up
-       in the element-rect sweep. The real cause was the nav at 840px in a 768px
-       viewport and that is fixed above, not masked here. */
+    /* Horizontal clipping handles rounding overflow without creating a scroll container. */
     html, body { overflow-x: clip; }
 
 
@@ -689,24 +670,14 @@
     .js .hero .reveal.in { opacity:1 !important; transform:none !important;
                            filter:none !important; transition:none !important; }
 
-    /* The existing reduced-motion block neutralises .reveal but was written
-       against the old rule and knows nothing about the filter or the offsets,
-       so it is restated for the new one. */
+    /* Reduced motion shows reveal elements without blur, offsets or transitions. */
     @media (prefers-reduced-motion: reduce){
       .js .reveal, .js .reveal.in {
         opacity:1 !important; transform:none !important;
         filter:none !important; transition:none !important; } }
 
 
-    /* ══ FUTURISTIC TOUCHES, 2026-10-09 ════════════════════════════════
-       These five effects use this page's accent colors:
-         1. a soft accent glow bleeding down from the top of the page
-         2. a faint dot field behind the hero, masked, drifting over 90s
-         3. primary buttons with a top sheen, a 1px inset highlight and a glow
-         4. cards that lift with a hairline accent ring and a soft glow
-         5. the frosted nav gets saturate() and the -webkit- prefix Safari needs
-       The gradient on the headline's key words was already here.
-       Light theme gets the same touches at lower strength, so cream stays cream. */
+    /* The glow, dots, buttons and card rings use gentler accent colors in the light theme. */
     :root {
       --top-glow: rgba(36,71,232,0.07);
       --top-glow-2: rgba(109,75,214,0.05);
@@ -766,10 +737,7 @@
       animation: mkdots 90s linear infinite;
     }
     @keyframes mkdots { to { background-position: 140px 140px, 280px 305px, 490px 370px; } }
-    /* The older accent tint behind the hero was capped at 70vw wide but kept
-       its 540px height, so on a phone the circle overran its own box and drew
-       a hard vertical edge down the left of the headline (live at 375 before
-       this change). Square again at every width; desktop is unchanged. */
+    /* Matching the glow's height to its width keeps it round and avoids a hard edge on phones. */
     .hero::before { height: min(540px, 70vw); }
 
     /* 3. Primary buttons. background-image only, so each button keeps its own
@@ -783,9 +751,7 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 38px -12px var(--btn-glow);
     }
 
-    /* 4. Cards lift with a ring. The project visuals already rose 4px on
-       hover; they now take the ring too, and the dashboard and terminal rise
-       with them instead of sitting still beside the browser mockups. */
+    /* Hover lifts the dashboard, terminal and browser mockups by 4px and adds a thin accent ring. */
     .skill-card, .faq-item, .crow, .dash, .term {
       transition: transform .28s cubic-bezier(.22,.61,.36,1),
                   box-shadow .28s ease, border-color .28s ease; }
@@ -800,7 +766,7 @@
       transform: translateY(-4px);
       box-shadow: 0 0 0 1px var(--ring), 0 30px 80px -30px var(--ring-glow), var(--shadow-card); }
 
-    /* 5. Frosted nav, as on bookbreaker.bet. */
+    /* A saturated blur gives the nav and sticky link a frosted background, with the prefixed rule for Safari. */
     nav { -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); }
     .sticky-cta { -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
 
@@ -851,16 +817,7 @@
         <div class="reveal">
           <div class="hero-available">Available for AI product, growth &amp; marketing roles</div>
           <h1>Data-driven marketer who uses <em>AI to build anything</em> the campaign needs.</h1>
-          <!-- 94 words became 24, and nothing was lost.
-               Every figure that used to sit in here is still on the page and more
-               readable for it: the stats strip is the very next element, and
-               4.08% appears 12 times across the page, 2,300+ ten times, $11,113
-               four. The bio was repeating, in the least scannable position, what
-               a strip of large numbers says at a glance two inches below.
-               A recruiter spends seconds on a hero. Cursor's carries no subhead
-               at all, Linear's is one line, Raycast's is two — and this is a page
-               whose whole job is to survive a fast skim. One promise, then the
-               proof, then the case studies that show the work. -->
+          <!-- The short bio is easy to skim, with results in the stats strip below and details in the case studies. -->
           <p class="hero-bio">
             I turn marketing data into booked demand. And when a campaign needs a
             landing page, a tracking setup or a custom tool, <strong>I build it myself</strong>.

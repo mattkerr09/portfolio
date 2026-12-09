@@ -30,18 +30,13 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$HERE/assets"
-# Playwright is not a dependency of this repo and does not need to be; borrow the
-# one the Outlier repo already installs for its end-to-end tests.
-PW="/Users/matthewkerr/Projects/Outlier/node_modules/.bin/playwright"
+# Use Playwright from the project directory that installed it.
+PLAYWRIGHT_PROJECT_DIR="${PLAYWRIGHT_PROJECT_DIR:-$HOME/Projects/Outlier}"
+PW="$PLAYWRIGHT_PROJECT_DIR/node_modules/.bin/playwright"
 [ -x "$PW" ] || { echo "✗ playwright not found at $PW" >&2; exit 1; }
+PLAYWRIGHT_PROJECT_DIR="$(cd -- "$PLAYWRIGHT_PROJECT_DIR" && pwd)"
 
-# adplaybook ADDED 2026-08-18. It was the only shipped product in the portfolio
-# with no screenshot anywhere, so matthewkerr.dev showcased four projects of
-# which one — proposalai — Matthew had already said he is not shipping ("dont
-# worry about proposalai, im not shipping that, its a test project for jarvis",
-# 2026-08-14), while a real product at 94% readiness with a live $149 checkout
-# appeared nowhere. A hiring page that omits shipped work and includes a test
-# target is understating itself.
+# Include AdPlaybook so it has a screenshot alongside the other portfolio projects.
 declare -a NAMES=(crisp outlier docket proposalai adplaybook)
 # proposalai: the product these sites LINK is myproposalai.com ("Win More Bids.
 # Look Like a Pro.", contractor-facing). proposalai.app is a DIFFERENT live site
@@ -52,17 +47,15 @@ declare -a URLS=(https://crispvideo.app/ https://outlier.host/ https://docketseo
 
 WANT="${1:-all}"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"; rm -f /Users/matthewkerr/Projects/Outlier/.shoot-sites.tmp.js' EXIT
+SHOOT="$PLAYWRIGHT_PROJECT_DIR/.shoot-sites.tmp.js"
+trap 'rm -rf "$TMP"; rm -f "$SHOOT"' EXIT
 
 for i in "${!NAMES[@]}"; do
   name="${NAMES[$i]}"; url="${URLS[$i]}"
   [ "$WANT" = "all" ] || [ "$WANT" = "$name" ] || continue
 
   echo "==> $name  $url"
-  # The script has to LIVE in the Outlier repo, not just run with it as cwd:
-  # node resolves require() from the script's own directory, so a file in /tmp
-  # cannot see node_modules no matter where you launch it from.
-  SHOOT="/Users/matthewkerr/Projects/Outlier/.shoot-sites.tmp.js"
+  # Node resolves require() from the script's directory, where Playwright is installed.
   cat > "$SHOOT" <<JS
 const { chromium } = require('playwright');
 (async () => {
@@ -122,7 +115,7 @@ const { chromium } = require('playwright');
   await b.close();
 })();
 JS
-  ( cd /Users/matthewkerr/Projects/Outlier && node "$SHOOT" )
+  ( cd -- "$PLAYWRIGHT_PROJECT_DIR" && node "$SHOOT" )
   rm -f "$SHOOT"
 
   # Refuse to overwrite with something obviously wrong. A capture that is mostly
@@ -208,25 +201,13 @@ Image.open('$TMP/${name}.png').save('$TMP/${name}.webp', 'WEBP', quality=82, met
 done
 
 echo
-echo "THREE follow-ups, and the third is the one that gets forgotten:"
+echo "After capturing screenshots"
 echo
 echo "  1. Update width/height in index.html for anything whose size changed."
-echo "     On 2026-08-18 the Crisp capture grew 13801 -> 14727 and the declared"
-echo "     height was left behind, reserving 926px too little and making the page"
-echo "     jump as it loads."
+echo "     Matching the image dimensions reserves the right space during load."
 echo
-echo "  2. NO LONGER TRUE, checked 2026-09-02: builtbykerr.com does NOT serve"
-echo "     these. Its index.html references apple-touch-icon, headshot,"
-echo "     icon-512 and og-card, and nothing else. docket-site.webp and"
-echo "     adplaybook-site.webp sit in its assets directory referenced by"
-echo "     nothing — mirrored there by sessions following this very step"
-echo "     after the page stopped using them. Do not copy them. The two"
-echo "     dead files are left in place rather than deleted: they are"
-echo "     published URLs, so removing them is Matthew's call."
+echo "  2. Keep these captures in the portfolio assets directory."
+echo "     Existing screenshot URLs on builtbykerr.com can still have incoming links."
 echo
-echo "  3. Run:  python3 ~/ops/bin/screenshot-gate.py --record"
-echo "     The gate compares the LIVE page against a hash stored in"
-echo "     screenshot-manifest.json at capture time. Re-shooting updates the"
-echo "     image and NOT that hash, so the gate keeps reporting the same"
-echo "     staleness afterwards and reads exactly like a re-shoot that did not"
-echo "     work. It is two steps, and this script used to mention only one."
+echo "  3. Run the shared screenshot gate."
+echo "     Record the new page hash in screenshot-manifest.json to clear the stale report."
