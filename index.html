@@ -107,15 +107,7 @@
   </script>
 
   <style>
-/* TYPE SCALE, imposed 2026-08-14 — the same eight steps as
-   kerrandcompanyholdings.com, so the two sites Matthew owns personally share one
-   type system instead of each drifting separately.
-   This file had 24 distinct plain rem sizes including 0.85, 0.86, 0.87, 0.88,
-   0.89, 0.9, 0.92, 0.93 — eight values inside a 0.08rem band, which no reader can
-   distinguish and no designer chose as a set.
-   linear.app renders 14 distinct sizes across a whole page and cursor.com 16;
-   this page rendered 28. The four clamp() display sizes are deliberate
-   responsive type and are untouched. */
+/* A shared type scale keeps font sizes consistent across both sites. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -298,18 +290,7 @@
 
     .hero h1 {
       font-family: var(--serif); font-weight: 600;
-      /* Ceiling 4.5rem -> 3.1rem on 2026-08-18. This rendered at 72.0px at
-         1440x900 against a reference band of 38-56px, measured across the six
-         sites Matthew pointed at rather than chosen. The oversized hero is the
-         loudest AI tell in the survey, and this page is a portfolio read by
-         people deciding whether to hire.
-         CEILING ONLY — the 2.4rem floor and 5.6vw middle term are unchanged,
-         so no viewport under ~880px shifts. 3.1rem = 49.6px, mid-band and
-         deliberately below builtbykerr.com's 54.4px: that is a direct services
-         pitch and this is a personal record, and giving both the same number
-         would be the house style the brief argues against.
-         A browser check measures the RENDERED value, because the
-         clamp maximum alone gives only the upper limit. */
+      /* Capping the headline at 3.1rem keeps it from dominating wide screens. */
       font-size: clamp(2.4rem, 5.6vw, 3.1rem); line-height: 1.05;
       letter-spacing: -0.035em; color: var(--ink); margin-bottom: 1.4rem;
     }
@@ -612,14 +593,7 @@
       .project, .section { page-break-inside: avoid; }
     }
   
-    /* ── PORTED FROM builtbykerr.com ────────────────────────────────────────
-       Matthew: "make it interactive like you did here." The interaction system,
-       not the palette — this is the page that decides whether someone hires him,
-       so it keeps its own light ground and blue accent. The orbs are tinted from
-       the tokens already defined here rather than the amber used over there.
-
-       Timings are Outlier's, unchanged: 26s / 32s / 38s, deliberately coprime so
-       the three never resynchronise into a visible pulse. */
+    /* Staggered animation periods keep the three glows from pulsing together. */
     .glow-c { bottom: -28vh; left: 22vw; width: min(760px, 60vw); height: min(760px, 60vw);
       background: radial-gradient(circle, var(--glow-a), transparent 72%); filter: blur(140px); opacity: .7; }
     .glow-a { animation: mkdrift1 26s ease-in-out infinite; }
@@ -632,9 +606,7 @@
     @keyframes mkdrift3 { 0%,100% { transform: translate(0,0) scale(1); }
                           50%     { transform: translate(-4vw,-5vw) scale(1.15); } }
 
-    /* Cards lift and take an accent border on hover — the "interactive when you
-       put the mouse over it" note from the builtbykerr work. Transform only, so
-       nothing reflows and no neighbouring element moves. */
+    /* The hover transform lifts cards without shifting nearby elements. */
     .card, .proj, .exp-item, .stat, .work-card, .role {
       transition: transform .28s cubic-bezier(.22,.61,.36,1),
                   box-shadow .28s ease, border-color .28s ease; }
@@ -688,25 +660,7 @@
     html, body { overflow-x: clip; }
 
 
-    /* ══ DIRECTIONAL REVEAL ═════════════════════════════════════════════
-       Matthew: "like how some text comes in from the side etc"
-
-       The drifting orbs and the two-way reveal were ALREADY here -- ported from
-       builtbykerr two days ago, same Outlier timings (mkdrift1/2/3 at 26s/32s/
-       38s). I re-added them and duplicated a glow before checking; the `drift`
-       matches were in my own grep output and I read past them.
-
-       What was genuinely missing is direction. Every element rose 22px on the
-       same axis, so the page faded uniformly. Outlier drives one rule from
-       --rx/--ry/--rs, which lets a photo arrive from the left while the prose
-       beside it arrives from the right. That lateral half is what is being
-       asked for here.
-
-       Driven by custom properties, never by overriding `transform` itself: the
-       reveal and any other transform would otherwise write the same property
-       and whichever loaded last would win. That collision sent the white panels
-       sliding off builtbykerr, and it is only visible AFTER the reveal fires,
-       which is why it survived a static check. ═══════════════════════════ */
+    /* Custom properties vary the reveal direction without competing transform rules. */
 
     .js .reveal {
       opacity: 0;
@@ -1235,12 +1189,7 @@
         </div>
       </article>
 
-      <!-- 08 builtbykerr.com. Added 2026-08-21 at Matthew's request. This is the
-           services business itself -- the site that sells the work -- and it was the
-           one property missing from a page whose job is to show marketing capability.
-           Every figure below was measured today, not asserted: the Docket grade is
-           from re-running his own auditor against the live site, and the check count
-           is the suite in the repo. -->
+      <!-- The audit grade comes from a site scan and the check count comes from the test suite. -->
       <article class="project reveal">
         <div class="project-visual">
           <div class="mockup">
@@ -1284,14 +1233,7 @@
         </div>
       </article>
 
-      <!-- 07 AdPlaybook. Added 2026-08-18. It was the only SHIPPED product in
-           the portfolio missing from this page, while proposalai — which
-           Matthew has said he is not shipping ("its a test project for jarvis")
-           — was here. A hiring page that omits shipped work understates itself.
-           Every figure below was verified against the live artifact today: the
-           checkout charges $149.00, updater-manifest-gate reports 0.2.46 with
-           the asset serving 200, and the self-run described is on the live
-           homepage. -->
+      <!-- The project details come from the live checkout, the updater, and the product homepage. -->
       <article class="project reveal">
         <div class="project-visual">
           <div class="mockup">
@@ -1603,10 +1545,7 @@
     // to a pre-filled email, so nothing is ever broken.
     // Scroll-reveal
     const io = new IntersectionObserver((entries) => {
-      // TWO-WAY, and never unobserve. Content appears AND disappears as it
-      // leaves the viewport, matching builtbykerr.com and outlier.host —
-      // Matthew asked for that specifically. unobserve() was what made this
-      // one-way: once revealed, an element could never hide again.
+      // Keep observing so content can hide again when it leaves the viewport.
       entries.forEach(e => { e.target.classList.toggle('in', e.isIntersecting); });
     }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
